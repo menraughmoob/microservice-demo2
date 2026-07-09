@@ -1,0 +1,15 @@
+server:
+  port: 11001
+spring:
+  application:
+    name: "provider-service"
+# Eureka配置
+eureka:
+  instance:
+    prefer-ip-address: true
+    instance-id: "${spring.cloud.client.ip-address}:${server.port}"
+    lease-renewal-interval-in-seconds: 5             # 心跳间隔时间
+    lease-expiration-duration-in-seconds: 15          # 心跳超时时间
+  client:
+    service-url:                                    # Eureka服务地址
+      defaultZone: "http://localhost:18000/eureka/"

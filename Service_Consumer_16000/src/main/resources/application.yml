@@ -1,0 +1,23 @@
+server:
+  port: 16000
+spring:
+  application:
+    name: "consumer-service"
+
+# 负载均衡策略（修改后需重启消费者）
+# round-robin  -> 实验7 轮询（默认）
+# random       -> 实验8 随机
+# minimum-port -> 选做题 最小端口优先
+demo:
+  loadbalancer:
+    strategy: minimum-port
+
+eureka:
+  instance:
+    prefer-ip-address: true
+    instance-id: "${spring.cloud.client.ip-address}:${server.port}"
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 15
+  client:
+    service-url:
+      defaultZone: "http://localhost:18000/eureka/"

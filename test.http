@@ -1,0 +1,17 @@
+### GET
+GET http://localhost:16000/rest/user/getUserById/1
+
+### POST
+POST http://localhost:16000/rest/user/addUser
+Content-Type: application/json
+
+{"userId":2,"userName":"张三","userPassword":"abc"}
+
+### PUT
+PUT http://localhost:16000/rest/user/updateUser
+Content-Type: application/json
+
+{"userId":2,"userName":"张三改","userPassword":"xyz"}
+
+### DELETE
+DELETE http://localhost:16000/rest/user/deleteUser/2
